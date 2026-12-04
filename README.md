@@ -4,7 +4,7 @@ A zero-dependency, local-only mathematics laboratory for exploring an inverted c
 
 - exact hyperbolic-cosine catenary calculations,
 - a pure-JavaScript binary STL generator,
-- manifold, degenerate-triangle, self-intersection, and joint-clearance checks,
+- manifold, degenerate-triangle, self-intersection, joint-clearance, and zero-overlap separation checks,
 - a static offline browser companion using HTML5 Canvas and SVG export,
 - a parametric OpenSCAD companion model, and
 - deterministic tests using Node's built-in test runner.
@@ -56,7 +56,7 @@ node src/generate-stl.js \
   --out dist
 ```
 
-The generator writes individual keyed voussoir STL files, left/right base abutments, `assembly.stl`, and `manifest.json` containing geometry self-check results. It exits nonzero if manifold validation, degenerate-triangle validation, polygon self-intersection checks, or clearance bounds fail.
+The generator writes individual keyed voussoir STL files, left/right mating abutments, `assembly.stl`, and `manifest.json` containing geometry self-check results and artifact hashes. Verified default artifacts are tracked under `dist/`. Every printable piece is exported with zmin exactly 0. It exits nonzero if manifold validation, degenerate-triangle validation, polygon self-intersection checks, joint-clearance bounds, or the whole-assembly minimum-separation check fails.
 
 Use `--help` for all options and `--no-abutments` to omit the bases.
 

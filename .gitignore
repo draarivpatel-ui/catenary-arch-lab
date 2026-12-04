@@ -1,4 +1,6 @@
-dist/
+dist/*
+!dist/*.stl
+!dist/manifest.json
 *.log
 .DS_Store
 Thumbs.db

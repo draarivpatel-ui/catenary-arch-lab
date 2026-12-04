@@ -3,6 +3,7 @@
 
 const fs = require('fs');
 const path = require('path');
+const crypto = require('crypto');
 const { generateArchMeshes, geometrySelfCheck } = require('./geometry.js');
 const { encodeBinarySTL } = require('./stl.js');
 
@@ -84,6 +85,7 @@ function main() {
       valid: check.valid,
       totalTriangles: check.totalTriangles,
       clearance: check.clearance,
+      separation: check.separation,
       meshes: check.meshReports.map((report) => ({
         name: report.name,
         valid: report.valid,
@@ -99,7 +101,12 @@ function main() {
   function writeMesh(mesh, filename) {
     const stl = encodeBinarySTL(mesh.triangles, mesh.name || filename);
     fs.writeFileSync(path.join(outDir, filename), Buffer.from(stl));
-    manifest.files.push({ file: filename, triangles: mesh.triangles.length, role: mesh.name || filename });
+    manifest.files.push({
+      file: filename,
+      triangles: mesh.triangles.length,
+      role: mesh.name || filename,
+      sha256: crypto.createHash('sha256').update(Buffer.from(stl)).digest('hex')
+    });
   }
 
   generated.voussoirs.forEach((mesh) => writeMesh(mesh, mesh.name + '.stl'));
@@ -108,7 +115,12 @@ function main() {
   const assemblyTriangles = generated.all.flatMap((mesh) => mesh.triangles);
   const assembly = encodeBinarySTL(assemblyTriangles, 'catenary-arch-assembly');
   fs.writeFileSync(path.join(outDir, 'assembly.stl'), Buffer.from(assembly));
-  manifest.files.push({ file: 'assembly.stl', triangles: assemblyTriangles.length, role: 'assembly' });
+  manifest.files.push({
+    file: 'assembly.stl',
+    triangles: assemblyTriangles.length,
+    role: 'assembly',
+    sha256: crypto.createHash('sha256').update(Buffer.from(assembly)).digest('hex')
+  });
 
   fs.writeFileSync(path.join(outDir, 'manifest.json'), JSON.stringify(manifest, null, 2) + '\n');
 

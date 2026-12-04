@@ -62,25 +62,14 @@
 
   function drawAbutments(ctx, generated, transform) {
     if (!generated.abutments.length) return;
-    const p = generated.params;
-    const width = p.abutmentWidth || Math.max(p.thickness * 1.6, p.span * 0.09);
-    const height = p.abutmentHeight || Math.max(p.thickness * 1.5, p.rise * 0.28);
-    const z = p.clearance / 2;
     ctx.save();
     ctx.fillStyle = '#d6d0c3';
     ctx.strokeStyle = '#585348';
     ctx.lineWidth = 1.2;
-    const boxes = [
-      [-p.halfSpan + z - width, -p.halfSpan + z],
-      [p.halfSpan - z, p.halfSpan - z + width]
-    ];
-    for (const [x0, x1] of boxes) {
-      const left = transform.x(x0);
-      const right = transform.x(x1);
-      const top = transform.y(0);
-      const bottom = transform.y(-height);
-      ctx.fillRect(left, top, right - left, bottom - top);
-      ctx.strokeRect(left, top, right - left, bottom - top);
+    for (const mesh of generated.abutments) {
+      pathPolygon(ctx, mesh.polygon, transform);
+      ctx.fill();
+      ctx.stroke();
     }
     ctx.restore();
   }

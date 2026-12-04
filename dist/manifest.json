@@ -1,0 +1,712 @@
+{
+  "generator": "catenary-arch-lab pure-Node binary STL generator",
+  "units": "same unit as input parameters; millimeters recommended",
+  "params": {
+    "span": 120,
+    "rise": 45,
+    "voussoirCount": 11,
+    "thickness": 10,
+    "depth": 18,
+    "clearance": 0.35,
+    "keyDepth": 2.2,
+    "keyWidth": 3.2,
+    "samplesPerBlock": 16,
+    "includeAbutments": true,
+    "a": 46.00207443400917,
+    "catenaryResidual": 9.876544027065393e-13,
+    "halfSpan": 60
+  },
+  "files": [
+    {
+      "file": "voussoir-01.stl",
+      "triangles": 164,
+      "role": "voussoir-01",
+      "sha256": "729698f84199cf405f1a4ac30b421df6342cd8f2d99a84f5737f74f682de48a3"
+    },
+    {
+      "file": "voussoir-02.stl",
+      "triangles": 164,
+      "role": "voussoir-02",
+      "sha256": "47e9c62173431a19ab068e4555027d2049911c9d6b89462d53524c1eb9abb028"
+    },
+    {
+      "file": "voussoir-03.stl",
+      "triangles": 164,
+      "role": "voussoir-03",
+      "sha256": "2c9606027e3fb1840f829b61697244e6454e91a765f469c2bfb89bc858a10c55"
+    },
+    {
+      "file": "voussoir-04.stl",
+      "triangles": 164,
+      "role": "voussoir-04",
+      "sha256": "975363e07b8007f14880fe67901befb405e61e396ff962b77e98d35ae4f236f3"
+    },
+    {
+      "file": "voussoir-05.stl",
+      "triangles": 164,
+      "role": "voussoir-05",
+      "sha256": "6fd737b8adee5d2067857852c857d3f8e43d117710277c7c3146d78ea536452f"
+    },
+    {
+      "file": "voussoir-06.stl",
+      "triangles": 164,
+      "role": "voussoir-06",
+      "sha256": "dc7da703a64f16654e1d4a821cb8468ff09a277d7fc8d6315f51a0c118d74cb3"
+    },
+    {
+      "file": "voussoir-07.stl",
+      "triangles": 164,
+      "role": "voussoir-07",
+      "sha256": "75ea62d6d5431e812639925f829cf0ef93bfb42be80faea231233e253f7e7071"
+    },
+    {
+      "file": "voussoir-08.stl",
+      "triangles": 164,
+      "role": "voussoir-08",
+      "sha256": "3daee7edf3fa0b42b30ff82de81a8eab7203eccf395b9f66d7c9866be2af9ac3"
+    },
+    {
+      "file": "voussoir-09.stl",
+      "triangles": 164,
+      "role": "voussoir-09",
+      "sha256": "132743a285c9c13b3dacbbfc7caf2ee0b2e7f3197beaeac3d9e49295d997a6d7"
+    },
+    {
+      "file": "voussoir-10.stl",
+      "triangles": 164,
+      "role": "voussoir-10",
+      "sha256": "73235e87ecd6293e90bb98660f12cffa6813e826e4437816b15bccb50d34945d"
+    },
+    {
+      "file": "voussoir-11.stl",
+      "triangles": 164,
+      "role": "voussoir-11",
+      "sha256": "a48e75a87f2c1310922552cb1a8248fdc8fdace743e2e6d9cf90633e9b73e1a6"
+    },
+    {
+      "file": "left-abutment.stl",
+      "triangles": 32,
+      "role": "left-abutment",
+      "sha256": "27a5c56f3e5e98f2cc7f1f6428afcdccc3c0ffeb66cf9a029f09a5c654e0055a"
+    },
+    {
+      "file": "right-abutment.stl",
+      "triangles": 32,
+      "role": "right-abutment",
+      "sha256": "caddd86a8def0346223d9493119ec26818ebb98bdecad1dfc90651da41fef92a"
+    },
+    {
+      "file": "assembly.stl",
+      "triangles": 1868,
+      "role": "assembly",
+      "sha256": "8b921548a044513988d5ebd4830135af9ccfebd3a9bdf88c72433521d69866e8"
+    }
+  ],
+  "checks": {
+    "valid": true,
+    "totalTriangles": 1868,
+    "clearance": {
+      "nominalClearance": 0.35,
+      "measuredMinimum": 0.34999999999998715,
+      "measuredMaximum": 0.34999999999999926,
+      "maxAllowed": 1.3090909090909089,
+      "withinBounds": true,
+      "pass": true
+    },
+    "separation": {
+      "minimumRequiredClearance": 0.25,
+      "minimumDistance": 0.34999999999998715,
+      "collisionVolumeMm3": 0,
+      "pass": true,
+      "pairs": [
+        {
+          "first": "voussoir-01",
+          "second": "voussoir-02",
+          "distance": 0.34999999999999815,
+          "pass": true
+        },
+        {
+          "first": "voussoir-01",
+          "second": "voussoir-03",
+          "distance": 14.13605267360556,
+          "pass": true
+        },
+        {
+          "first": "voussoir-01",
+          "second": "voussoir-04",
+          "distance": 27.226171549381235,
+          "pass": true
+        },
+        {
+          "first": "voussoir-01",
+          "second": "voussoir-05",
+          "distance": 38.2425036875395,
+          "pass": true
+        },
+        {
+          "first": "voussoir-01",
+          "second": "voussoir-06",
+          "distance": 47.88117834482087,
+          "pass": true
+        },
+        {
+          "first": "voussoir-01",
+          "second": "voussoir-07",
+          "distance": 56.62069272804787,
+          "pass": true
+        },
+        {
+          "first": "voussoir-01",
+          "second": "voussoir-08",
+          "distance": 64.80181458703541,
+          "pass": true
+        },
+        {
+          "first": "voussoir-01",
+          "second": "voussoir-09",
+          "distance": 72.63934315109563,
+          "pass": true
+        },
+        {
+          "first": "voussoir-01",
+          "second": "voussoir-10",
+          "distance": 80.9751149597444,
+          "pass": true
+        },
+        {
+          "first": "voussoir-01",
+          "second": "voussoir-11",
+          "distance": 90.5132988784456,
+          "pass": true
+        },
+        {
+          "first": "voussoir-01",
+          "second": "left-abutment",
+          "distance": 0.34999999999999704,
+          "pass": true
+        },
+        {
+          "first": "voussoir-01",
+          "second": "right-abutment",
+          "distance": 100.99307202023158,
+          "pass": true
+        },
+        {
+          "first": "voussoir-02",
+          "second": "voussoir-03",
+          "distance": 0.34999999999999415,
+          "pass": true
+        },
+        {
+          "first": "voussoir-02",
+          "second": "voussoir-04",
+          "distance": 11.68622220145984,
+          "pass": true
+        },
+        {
+          "first": "voussoir-02",
+          "second": "voussoir-05",
+          "distance": 23.072128783578606,
+          "pass": true
+        },
+        {
+          "first": "voussoir-02",
+          "second": "voussoir-06",
+          "distance": 33.05687156044205,
+          "pass": true
+        },
+        {
+          "first": "voussoir-02",
+          "second": "voussoir-07",
+          "distance": 42.34073700431227,
+          "pass": true
+        },
+        {
+          "first": "voussoir-02",
+          "second": "voussoir-08",
+          "distance": 51.36421482667859,
+          "pass": true
+        },
+        {
+          "first": "voussoir-02",
+          "second": "voussoir-09",
+          "distance": 60.19061857558886,
+          "pass": true
+        },
+        {
+          "first": "voussoir-02",
+          "second": "voussoir-10",
+          "distance": 69.8153343115681,
+          "pass": true
+        },
+        {
+          "first": "voussoir-02",
+          "second": "voussoir-11",
+          "distance": 80.9751149597444,
+          "pass": true
+        },
+        {
+          "first": "voussoir-02",
+          "second": "left-abutment",
+          "distance": 19.237368588406028,
+          "pass": true
+        },
+        {
+          "first": "voussoir-02",
+          "second": "right-abutment",
+          "distance": 94.62460838340216,
+          "pass": true
+        },
+        {
+          "first": "voussoir-03",
+          "second": "voussoir-04",
+          "distance": 0.349999999999992,
+          "pass": true
+        },
+        {
+          "first": "voussoir-03",
+          "second": "voussoir-05",
+          "distance": 10.023343211619832,
+          "pass": true
+        },
+        {
+          "first": "voussoir-03",
+          "second": "voussoir-06",
+          "distance": 20.429415384743283,
+          "pass": true
+        },
+        {
+          "first": "voussoir-03",
+          "second": "voussoir-07",
+          "distance": 30.080848543842283,
+          "pass": true
+        },
+        {
+          "first": "voussoir-03",
+          "second": "voussoir-08",
+          "distance": 39.718622235125856,
+          "pass": true
+        },
+        {
+          "first": "voussoir-03",
+          "second": "voussoir-09",
+          "distance": 49.52234183857218,
+          "pass": true
+        },
+        {
+          "first": "voussoir-03",
+          "second": "voussoir-10",
+          "distance": 60.190618575588864,
+          "pass": true
+        },
+        {
+          "first": "voussoir-03",
+          "second": "voussoir-11",
+          "distance": 72.63934315109563,
+          "pass": true
+        },
+        {
+          "first": "voussoir-03",
+          "second": "left-abutment",
+          "distance": 34.56323875245893,
+          "pass": true
+        },
+        {
+          "first": "voussoir-03",
+          "second": "right-abutment",
+          "distance": 87.82310245141089,
+          "pass": true
+        },
+        {
+          "first": "voussoir-04",
+          "second": "voussoir-05",
+          "distance": 0.3499999999999927,
+          "pass": true
+        },
+        {
+          "first": "voussoir-04",
+          "second": "voussoir-06",
+          "distance": 9.060003188377463,
+          "pass": true
+        },
+        {
+          "first": "voussoir-04",
+          "second": "voussoir-07",
+          "distance": 19.16466663481094,
+          "pass": true
+        },
+        {
+          "first": "voussoir-04",
+          "second": "voussoir-08",
+          "distance": 29.169567512166996,
+          "pass": true
+        },
+        {
+          "first": "voussoir-04",
+          "second": "voussoir-09",
+          "distance": 39.8767332258222,
+          "pass": true
+        },
+        {
+          "first": "voussoir-04",
+          "second": "voussoir-10",
+          "distance": 51.3642148266786,
+          "pass": true
+        },
+        {
+          "first": "voussoir-04",
+          "second": "voussoir-11",
+          "distance": 64.80181458703542,
+          "pass": true
+        },
+        {
+          "first": "voussoir-04",
+          "second": "left-abutment",
+          "distance": 47.119985992080906,
+          "pass": true
+        },
+        {
+          "first": "voussoir-04",
+          "second": "right-abutment",
+          "distance": 81.12914740867208,
+          "pass": true
+        },
+        {
+          "first": "voussoir-05",
+          "second": "voussoir-06",
+          "distance": 0.34999999999998715,
+          "pass": true
+        },
+        {
+          "first": "voussoir-05",
+          "second": "voussoir-07",
+          "distance": 8.746275357578185,
+          "pass": true
+        },
+        {
+          "first": "voussoir-05",
+          "second": "voussoir-08",
+          "distance": 19.205829424300195,
+          "pass": true
+        },
+        {
+          "first": "voussoir-05",
+          "second": "voussoir-09",
+          "distance": 30.25672495045513,
+          "pass": true
+        },
+        {
+          "first": "voussoir-05",
+          "second": "voussoir-10",
+          "distance": 42.757806862175336,
+          "pass": true
+        },
+        {
+          "first": "voussoir-05",
+          "second": "voussoir-11",
+          "distance": 56.93329892934363,
+          "pass": true
+        },
+        {
+          "first": "voussoir-05",
+          "second": "left-abutment",
+          "distance": 57.55037525163444,
+          "pass": true
+        },
+        {
+          "first": "voussoir-05",
+          "second": "right-abutment",
+          "distance": 74.1168409590143,
+          "pass": true
+        },
+        {
+          "first": "voussoir-06",
+          "second": "voussoir-07",
+          "distance": 0.34999999999998715,
+          "pass": true
+        },
+        {
+          "first": "voussoir-06",
+          "second": "voussoir-08",
+          "distance": 9.065448485359498,
+          "pass": true
+        },
+        {
+          "first": "voussoir-06",
+          "second": "voussoir-09",
+          "distance": 20.54083481519033,
+          "pass": true
+        },
+        {
+          "first": "voussoir-06",
+          "second": "voussoir-10",
+          "distance": 33.36098979392635,
+          "pass": true
+        },
+        {
+          "first": "voussoir-06",
+          "second": "voussoir-11",
+          "distance": 48.482129478264206,
+          "pass": true
+        },
+        {
+          "first": "voussoir-06",
+          "second": "left-abutment",
+          "distance": 66.39413176697592,
+          "pass": true
+        },
+        {
+          "first": "voussoir-06",
+          "second": "right-abutment",
+          "distance": 66.39413176697592,
+          "pass": true
+        },
+        {
+          "first": "voussoir-07",
+          "second": "voussoir-08",
+          "distance": 0.3499999999999927,
+          "pass": true
+        },
+        {
+          "first": "voussoir-07",
+          "second": "voussoir-09",
+          "distance": 10.032892372896354,
+          "pass": true
+        },
+        {
+          "first": "voussoir-07",
+          "second": "voussoir-10",
+          "distance": 23.225359876588307,
+          "pass": true
+        },
+        {
+          "first": "voussoir-07",
+          "second": "voussoir-11",
+          "distance": 38.60734578742094,
+          "pass": true
+        },
+        {
+          "first": "voussoir-07",
+          "second": "left-abutment",
+          "distance": 74.1168409590143,
+          "pass": true
+        },
+        {
+          "first": "voussoir-07",
+          "second": "right-abutment",
+          "distance": 57.244454859771324,
+          "pass": true
+        },
+        {
+          "first": "voussoir-08",
+          "second": "voussoir-09",
+          "distance": 0.349999999999992,
+          "pass": true
+        },
+        {
+          "first": "voussoir-08",
+          "second": "voussoir-10",
+          "distance": 11.697912182214843,
+          "pass": true
+        },
+        {
+          "first": "voussoir-08",
+          "second": "voussoir-11",
+          "distance": 27.391588949087716,
+          "pass": true
+        },
+        {
+          "first": "voussoir-08",
+          "second": "left-abutment",
+          "distance": 81.12914740867207,
+          "pass": true
+        },
+        {
+          "first": "voussoir-08",
+          "second": "right-abutment",
+          "distance": 46.24764614141183,
+          "pass": true
+        },
+        {
+          "first": "voussoir-09",
+          "second": "voussoir-10",
+          "distance": 0.34999999999999654,
+          "pass": true
+        },
+        {
+          "first": "voussoir-09",
+          "second": "voussoir-11",
+          "distance": 14.14810949713458,
+          "pass": true
+        },
+        {
+          "first": "voussoir-09",
+          "second": "left-abutment",
+          "distance": 87.82310245141089,
+          "pass": true
+        },
+        {
+          "first": "voussoir-09",
+          "second": "right-abutment",
+          "distance": 33.25734059872302,
+          "pass": true
+        },
+        {
+          "first": "voussoir-10",
+          "second": "voussoir-11",
+          "distance": 0.34999999999999926,
+          "pass": true
+        },
+        {
+          "first": "voussoir-10",
+          "second": "left-abutment",
+          "distance": 94.62460838340215,
+          "pass": true
+        },
+        {
+          "first": "voussoir-10",
+          "second": "right-abutment",
+          "distance": 17.515820385848258,
+          "pass": true
+        },
+        {
+          "first": "voussoir-11",
+          "second": "left-abutment",
+          "distance": 100.99307202023158,
+          "pass": true
+        },
+        {
+          "first": "voussoir-11",
+          "second": "right-abutment",
+          "distance": 0.34999999999999154,
+          "pass": true
+        },
+        {
+          "first": "left-abutment",
+          "second": "right-abutment",
+          "distance": 103.54869482539833,
+          "pass": true
+        }
+      ]
+    },
+    "meshes": [
+      {
+        "name": "voussoir-01",
+        "valid": true,
+        "manifold": true,
+        "triangleCount": 164,
+        "degenerateTriangles": 0,
+        "polygonSelfIntersections": 0,
+        "closedVolume": 3430.975397154046
+      },
+      {
+        "name": "voussoir-02",
+        "valid": true,
+        "manifold": true,
+        "triangleCount": 164,
+        "degenerateTriangles": 0,
+        "polygonSelfIntersections": 0,
+        "closedVolume": 2831.399172867136
+      },
+      {
+        "name": "voussoir-03",
+        "valid": true,
+        "manifold": true,
+        "triangleCount": 164,
+        "degenerateTriangles": 0,
+        "polygonSelfIntersections": 0,
+        "closedVolume": 2396.9283427924515
+      },
+      {
+        "name": "voussoir-04",
+        "valid": true,
+        "manifold": true,
+        "triangleCount": 164,
+        "degenerateTriangles": 0,
+        "polygonSelfIntersections": 0,
+        "closedVolume": 2103.016244650543
+      },
+      {
+        "name": "voussoir-05",
+        "valid": true,
+        "manifold": true,
+        "triangleCount": 164,
+        "degenerateTriangles": 0,
+        "polygonSelfIntersections": 0,
+        "closedVolume": 1933.0581251853512
+      },
+      {
+        "name": "voussoir-06",
+        "valid": true,
+        "manifold": true,
+        "triangleCount": 164,
+        "degenerateTriangles": 0,
+        "polygonSelfIntersections": 0,
+        "closedVolume": 1877.4525016556222
+      },
+      {
+        "name": "voussoir-07",
+        "valid": true,
+        "manifold": true,
+        "triangleCount": 164,
+        "degenerateTriangles": 0,
+        "polygonSelfIntersections": 0,
+        "closedVolume": 1933.0581251853512
+      },
+      {
+        "name": "voussoir-08",
+        "valid": true,
+        "manifold": true,
+        "triangleCount": 164,
+        "degenerateTriangles": 0,
+        "polygonSelfIntersections": 0,
+        "closedVolume": 2103.01624465054
+      },
+      {
+        "name": "voussoir-09",
+        "valid": true,
+        "manifold": true,
+        "triangleCount": 164,
+        "degenerateTriangles": 0,
+        "polygonSelfIntersections": 0,
+        "closedVolume": 2396.9283427924556
+      },
+      {
+        "name": "voussoir-10",
+        "valid": true,
+        "manifold": true,
+        "triangleCount": 164,
+        "degenerateTriangles": 0,
+        "polygonSelfIntersections": 0,
+        "closedVolume": 2831.399172867131
+      },
+      {
+        "name": "voussoir-11",
+        "valid": true,
+        "manifold": true,
+        "triangleCount": 164,
+        "degenerateTriangles": 0,
+        "polygonSelfIntersections": 0,
+        "closedVolume": 3430.9753971540413
+      },
+      {
+        "name": "left-abutment",
+        "valid": true,
+        "manifold": true,
+        "triangleCount": 32,
+        "degenerateTriangles": 0,
+        "polygonSelfIntersections": 0,
+        "closedVolume": 6459.192448344295
+      },
+      {
+        "name": "right-abutment",
+        "valid": true,
+        "manifold": true,
+        "triangleCount": 32,
+        "degenerateTriangles": 0,
+        "polygonSelfIntersections": 0,
+        "closedVolume": 6459.1924483442945
+      }
+    ]
+  }
+}

@@ -31,11 +31,15 @@ test('measured keyed joint clearance matches configured clearance', () => {
 });
 
 test('excessive clearance is detected by deterministic bounds', () => {
-  const report = geometry.clearanceReport({ clearance: 3 });
-  assert.equal(report.measuredMinimum > 2.9, true);
+  const report = geometry.clearanceReport({ clearance: 1.5 });
+  assert.equal(report.measuredMinimum > 1.2, true);
   assert.equal(report.withinBounds, false);
   assert.equal(report.pass, false);
-  assert.equal(geometry.geometrySelfCheck({ clearance: 3 }).valid, false);
+  assert.equal(geometry.geometrySelfCheck({ clearance: 1.5 }).valid, false);
+});
+
+test('clearance too large for a positive tongue is rejected', () => {
+  assert.throws(() => geometry.clearanceReport({ clearance: 3 }), /positive width/);
 });
 
 test('voussoir polygons are nondegenerate and keyed profiles create concave vertices', () => {

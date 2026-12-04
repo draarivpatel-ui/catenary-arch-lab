@@ -113,7 +113,7 @@
 
   function jointProfile(x, fromOuter, shift, params) {
     const halfT = params.thickness / 2;
-    const halfKey = params.keyWidth / 2;
+    const halfKey = (fromOuter ? params.keyWidth - 2 * params.clearance : params.keyWidth) / 2;
     const key = params.keyDepth;
     const sequence = fromOuter ? [
       [halfT, 0], [halfKey, 0], [halfKey, key], [-halfKey, key], [-halfKey, 0], [-halfT, 0]
@@ -179,8 +179,8 @@
       throw new Error('polygon self-intersection detected before extrusion');
     }
     const capTriangles = triangulatePolygon(polygon);
-    const zFront = depth / 2;
-    const zBack = -depth / 2;
+    const zFront = depth;
+    const zBack = 0;
     const front = polygon.map((p) => ({ x: p.x, y: p.y, z: zFront }));
     const back = polygon.map((p) => ({ x: p.x, y: p.y, z: zBack }));
     const triangles = [];
@@ -217,18 +217,32 @@
     return { triangles };
   }
 
+  function mirrorPolygonX(polygon) {
+    return polygon.map((p) => ({ x: -p.x, y: p.y })).reverse();
+  }
+
   function makeAbutments(paramsInput) {
     const params = math.normalizeArchParams(paramsInput);
     if (params.includeAbutments === false) return [];
     const width = Number.isFinite(params.abutmentWidth) ? params.abutmentWidth : Math.max(params.thickness * 1.6, params.span * 0.09);
     const height = Number.isFinite(params.abutmentHeight) ? params.abutmentHeight : Math.max(params.thickness * 1.5, params.rise * 0.28);
-    const z = params.depth / 2;
     const halfClearance = params.clearance / 2;
-    const leftInner = -params.halfSpan + halfClearance;
-    const rightInner = params.halfSpan - halfClearance;
+    const matingProfile = jointProfile(params.halfSpan, false, halfClearance, params);
+    const outerX = params.halfSpan + width;
+    const bottomY = -height;
+    const topMargin = params.thickness * 0.2;
+    const rootMargin = params.thickness * 0.4;
+    const rightPolygon = matingProfile.concat([
+      { x: outerX, y: matingProfile[matingProfile.length - 1].y + topMargin },
+      { x: outerX, y: bottomY },
+      { x: matingProfile[0].x - rootMargin, y: bottomY }
+    ]);
+    const leftPolygon = mirrorPolygonX(rightPolygon);
+    const right = extrudePolygon(rightPolygon, params.depth);
+    const left = extrudePolygon(leftPolygon, params.depth);
     return [
-      Object.assign(makeBox(leftInner - width, leftInner, -height, 0, -z, z), { role: 'left-abutment', width, height }),
-      Object.assign(makeBox(rightInner, rightInner + width, -height, 0, -z, z), { role: 'right-abutment', width, height })
+      Object.assign(left, { role: 'left-abutment', width, height }),
+      Object.assign(right, { role: 'right-abutment', width, height })
     ];
   }
 
@@ -274,6 +288,108 @@
       }
     }
     return intersections;
+  }
+
+  function pointSegmentDistanceSquared(p, a, b) {
+    const dx = b.x - a.x;
+    const dy = b.y - a.y;
+    const lengthSquared = dx * dx + dy * dy;
+    if (lengthSquared <= EPS) {
+      return (p.x - a.x) ** 2 + (p.y - a.y) ** 2;
+    }
+    const t = Math.max(0, Math.min(1, ((p.x - a.x) * dx + (p.y - a.y) * dy) / lengthSquared));
+    const x = a.x + t * dx;
+    const y = a.y + t * dy;
+    return (p.x - x) ** 2 + (p.y - y) ** 2;
+  }
+
+  function pointOnSegment(p, a, b) {
+    return Math.abs(cross2(a, b, p)) <= EPS
+      && p.x >= Math.min(a.x, b.x) - EPS
+      && p.x <= Math.max(a.x, b.x) + EPS
+      && p.y >= Math.min(a.y, b.y) - EPS
+      && p.y <= Math.max(a.y, b.y) + EPS;
+  }
+
+  function segmentsTouchOrIntersect(a, b, c, d) {
+    const o1 = orientation(a, b, c);
+    const o2 = orientation(a, b, d);
+    const o3 = orientation(c, d, a);
+    const o4 = orientation(c, d, b);
+    if (o1 !== o2 && o3 !== o4) return true;
+    return (o1 === 0 && pointOnSegment(c, a, b))
+      || (o2 === 0 && pointOnSegment(d, a, b))
+      || (o3 === 0 && pointOnSegment(a, c, d))
+      || (o4 === 0 && pointOnSegment(b, c, d));
+  }
+
+  function segmentDistance(a, b, c, d) {
+    if (segmentsTouchOrIntersect(a, b, c, d)) return 0;
+    return Math.sqrt(Math.min(
+      pointSegmentDistanceSquared(a, c, d),
+      pointSegmentDistanceSquared(b, c, d),
+      pointSegmentDistanceSquared(c, a, b),
+      pointSegmentDistanceSquared(d, a, b)
+    ));
+  }
+
+  function pointInPolygon(point, polygon) {
+    let inside = false;
+    for (let i = 0; i < polygon.length; i += 1) {
+      const a = polygon[i];
+      const b = polygon[(i + 1) % polygon.length];
+      if (pointOnSegment(point, a, b)) return true;
+      const crosses = (a.y > point.y) !== (b.y > point.y);
+      if (crosses) {
+        const xIntersection = a.x + ((point.y - a.y) * (b.x - a.x)) / (b.y - a.y);
+        if (xIntersection > point.x) inside = !inside;
+      }
+    }
+    return inside;
+  }
+
+  function polygonDistance(first, second) {
+    if (first.some((p) => pointInPolygon(p, second)) || second.some((p) => pointInPolygon(p, first))) return 0;
+    let minimumSquared = Infinity;
+    for (let i = 0; i < first.length; i += 1) {
+      const a = first[i];
+      const b = first[(i + 1) % first.length];
+      for (let j = 0; j < second.length; j += 1) {
+        const c = second[j];
+        const d = second[(j + 1) % second.length];
+        const distance = segmentDistance(a, b, c, d);
+        if (distance === 0) return 0;
+        minimumSquared = Math.min(minimumSquared, distance * distance);
+      }
+    }
+    return Math.sqrt(minimumSquared);
+  }
+
+  function assemblySeparationReport(paramsInput) {
+    const params = math.normalizeArchParams(paramsInput);
+    const generated = generateArchMeshes(params);
+    const entries = generated.all.map((mesh) => ({ name: mesh.name, polygon: mesh.polygon }));
+    const pairs = [];
+    let minimumDistance = Infinity;
+    for (let i = 0; i < entries.length; i += 1) {
+      for (let j = i + 1; j < entries.length; j += 1) {
+        const distance = polygonDistance(entries[i].polygon, entries[j].polygon);
+        minimumDistance = Math.min(minimumDistance, distance);
+        pairs.push({
+          first: entries[i].name,
+          second: entries[j].name,
+          distance,
+          pass: distance >= 0.25
+        });
+      }
+    }
+    return {
+      minimumRequiredClearance: 0.25,
+      minimumDistance,
+      collisionVolumeMm3: minimumDistance > 0 ? 0 : null,
+      pass: minimumDistance >= 0.25,
+      pairs
+    };
   }
 
   function vertexKey(v) {
@@ -348,18 +464,16 @@
 
   function clearanceReport(paramsInput) {
     const params = math.normalizeArchParams(paramsInput);
-    const halfClearance = params.clearance / 2;
+    const polygons = [];
+    for (let i = 0; i < params.voussoirCount; i += 1) {
+      polygons.push(makeVoussoirPolygon(params, i));
+    }
     let minimum = Infinity;
     let maximum = 0;
     for (let i = 1; i < params.voussoirCount; i += 1) {
-      const x = -params.halfSpan + (params.span * i) / params.voussoirCount;
-      const rightFace = jointProfile(x, true, -halfClearance, params);
-      const nextLeftFace = reverseProfile(jointProfile(x, false, halfClearance, params));
-      for (let k = 0; k < rightFace.length; k += 1) {
-        const d = distance(rightFace[k], nextLeftFace[k]);
-        minimum = Math.min(minimum, d);
-        maximum = Math.max(maximum, d);
-      }
+      const d = polygonDistance(polygons[i - 1], polygons[i]);
+      minimum = Math.min(minimum, d);
+      maximum = Math.max(maximum, d);
     }
     const blockChord = params.span / params.voussoirCount;
     const maxAllowed = Math.min(blockChord * 0.12, params.thickness * 0.18, Math.max(0.05, params.keyDepth * 0.8));
@@ -394,11 +508,13 @@
       name: mesh.name || 'mesh',
       polygonSelfIntersections: mesh.polygon ? polygonSelfIntersections(mesh.polygon).length : 0
     }, validateMesh(mesh)));
-    const valid = meshReports.every((report) => report.valid && report.polygonSelfIntersections === 0) && clearance.pass;
+    const separation = assemblySeparationReport(params);
+    const valid = meshReports.every((report) => report.valid && report.polygonSelfIntersections === 0) && clearance.pass && separation.pass;
     return {
       valid,
       meshReports,
       clearance,
+      separation,
       errors: [],
       voussoirCount: generated.params.voussoirCount,
       totalTriangles: meshReports.reduce((sum, report) => sum + report.triangleCount, 0)
@@ -417,6 +533,8 @@
     generateArchMeshes,
     polygonSelfIntersections,
     validateMesh,
+    polygonDistance,
+    assemblySeparationReport,
     clearanceReport,
     geometrySelfCheck
   };

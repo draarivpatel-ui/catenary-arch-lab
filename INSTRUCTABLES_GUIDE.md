@@ -95,7 +95,8 @@ The generator writes individual block meshes, optional abutments, an assembly me
 - polygon self-intersections,
 - finite coordinates,
 - binary STL size and normal validity, and
-- measured versus configured joint clearance.
+- measured versus configured joint clearance, and
+- at least 0.25 mm of exact planar separation between every pair of exported voussoir/abutment solids, which proves zero collision volume for these constant-depth extrusions.
 
 Do not claim physical printability solely from manifold validation. Say that these are geometric checks, not slicer, material, machine, or structural validation.
 

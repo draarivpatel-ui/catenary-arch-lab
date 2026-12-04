@@ -109,6 +109,9 @@
     if (params.keyWidth >= params.thickness * 0.9) {
       throw new RangeError('keyWidth must be less than 90% of thickness');
     }
+    if (params.keyWidth <= 2 * params.clearance) {
+      throw new RangeError('keyWidth must exceed twice the joint clearance so the tongue retains positive width');
+    }
     if (params.selfWeight !== undefined && (!Number.isFinite(params.selfWeight) || params.selfWeight < 0)) {
       throw new RangeError('selfWeight must be a non-negative finite number');
     }
