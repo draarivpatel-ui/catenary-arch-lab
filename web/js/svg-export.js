@@ -54,6 +54,7 @@
     const sheetHeight = cursorY + rowHeight + 92;
     const parts = [];
     parts.push('<svg xmlns="http://www.w3.org/2000/svg" width="' + fmt(sheetWidth) + 'mm" height="' + fmt(sheetHeight) + 'mm" viewBox="0 0 ' + fmt(sheetWidth) + ' ' + fmt(sheetHeight) + '">');
+    parts.push('<desc>Parametric CAD cutting-template output. Not evidence of physical cutting, printing, assembly, or structural testing.</desc>');
     parts.push('<rect width="100%" height="100%" fill="white"/>');
     parts.push('<style>text{font-family:Arial,sans-serif;font-size:3px}.piece{fill:none;stroke:#111;stroke-width:.28}.label{font-weight:bold}.small{font-size:2.3px;fill:#555}.assembly{fill:none;stroke:#1f5f8b;stroke-width:.18}.key{fill:#9f3d22}</style>');
     parts.push('<text x="' + fmt(margin) + '" y="6" class="label">Catenary arch voussoir cutting templates - dimensions use the input units</text>');
