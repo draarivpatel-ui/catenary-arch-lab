@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Parametric Catenary Arch &amp; Voussoir Stability Lab</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header>
+    <div>
+      <p class="eyebrow">Offline mathematics laboratory</p>
+      <h1>Parametric Catenary Arch &amp; Voussoir Stability Lab</h1>
+      <p class="lede">Exact hyperbolic-cosine geometry, keyed voussoir mesh export, and a transparent thrust-line stability check. No network, CDN, or runtime dependency is used.</p>
+    </div>
+  </header>
+
+  <main class="layout">
+    <section class="panel controls" aria-labelledby="controls-title">
+      <h2 id="controls-title">Geometry</h2>
+      <div class="grid two">
+        <label>Span <input id="span" type="number" min="20" step="1" value="120"></label>
+        <label>Rise <input id="rise" type="number" min="5" step="1" value="45"></label>
+        <label>Voussoirs <input id="voussoirCount" type="number" min="3" max="49" step="2" value="11"></label>
+        <label>Thickness <input id="thickness" type="number" min="2" step="0.5" value="10"></label>
+        <label>Depth <input id="depth" type="number" min="2" step="0.5" value="18"></label>
+        <label>Joint clearance <input id="clearance" type="number" min="0" step="0.05" value="0.35"></label>
+        <label>Key depth <input id="keyDepth" type="number" min="0" step="0.1" value="2.2"></label>
+        <label>Key width <input id="keyWidth" type="number" min="0.5" step="0.1" value="3.2"></label>
+        <label>Self weight <input id="selfWeight" type="number" min="0" step="0.1" value="10"></label>
+      </div>
+
+      <h2>Point loads</h2>
+      <p class="hint">Position is fractional span from left springing (0) to right springing (1). Empty weights are ignored.</p>
+      <div class="load-row heading"><span>Position</span><span>Weight</span></div>
+      <div class="load-row"><input class="load-x" type="number" min="0" max="1" step="0.01" value="0.5"><input class="load-w" type="number" min="0" step="0.1" value="20"></div>
+      <div class="load-row"><input class="load-x" type="number" min="0" max="1" step="0.01" value="0.32"><input class="load-w" type="number" min="0" step="0.1" value="8"></div>
+      <div class="load-row"><input class="load-x" type="number" min="0" max="1" step="0.01" value="0.72"><input class="load-w" type="number" min="0" step="0.1" value="0"></div>
+
+      <h2>Export</h2>
+      <div class="button-row">
+        <button id="export-stl" type="button">Download binary STL assembly</button>
+        <button id="export-svg" type="button">Download SVG templates</button>
+      </div>
+      <p id="error" class="error" role="alert"></p>
+    </section>
+
+    <section class="panel visualization" aria-labelledby="visual-title">
+      <div class="visual-header">
+        <h2 id="visual-title">Arch, thrust line, and stability</h2>
+        <output id="status" class="status">Computing…</output>
+      </div>
+      <canvas id="arch-canvas" width="1100" height="680" aria-label="Catenary arch stability diagram"></canvas>
+      <dl class="metrics">
+        <div><dt>Catenary parameter a</dt><dd id="metric-a">—</dd></div>
+        <div><dt>Horizontal thrust H</dt><dd id="metric-h">—</dd></div>
+        <div><dt>Minimum edge margin</dt><dd id="metric-edge">—</dd></div>
+        <div><dt>Minimum middle-third margin</dt><dd id="metric-third">—</dd></div>
+        <div><dt>Measured joint clearance</dt><dd id="metric-clearance">—</dd></div>
+        <div><dt>Mesh self-check</dt><dd id="metric-mesh">—</dd></div>
+      </dl>
+      <details>
+        <summary>Model assumptions</summary>
+        <p>The centerline is an inverted exact catenary derived from <code>y = a cosh(x/a)</code>. The thrust line uses the vertical-load funicular approximation <code>y = M/H</code>, with horizontal thrust fitted by least squares. A positive edge margin means the thrust line remains inside the physical arch ring; a positive middle-third margin is the stricter traditional no-tension heuristic. This is an educational model, not a structural engineering certification.</p>
+      </details>
+    </section>
+  </main>
+
+  <script src="../src/catenary.js"></script>
+  <script src="../src/thrust.js"></script>
+  <script src="../src/geometry.js"></script>
+  <script src="../src/stl.js"></script>
+  <script src="js/renderer.js"></script>
+  <script src="js/svg-export.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

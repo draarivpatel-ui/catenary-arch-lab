@@ -1,0 +1,14 @@
+{
+  "name": "catenary-arch-lab",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Parametric catenary arch and voussoir stability laboratory with zero runtime dependencies",
+  "type": "commonjs",
+  "scripts": {
+    "test": "node --test",
+    "generate": "node src/generate-stl.js"
+  },
+  "license": "UNLICENSED",
+  "dependencies": {},
+  "devDependencies": {}
+}
