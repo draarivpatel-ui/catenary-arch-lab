@@ -52,3 +52,10 @@ test('invalid geometry inputs are rejected', () => {
   assert.throws(() => math.normalizeArchParams({ keyWidth: 9.5, thickness: 10 }), /keyWidth/);
   assert.throws(() => math.catenaryY(0, 0), /catenary parameter/);
 });
+
+test('negative self-weight and invalid abutment dimensions are rejected', () => {
+  assert.throws(() => math.normalizeArchParams({ selfWeight: -1 }), /selfWeight/);
+  assert.throws(() => math.normalizeArchParams({ selfWeight: Number.NaN }), /selfWeight/);
+  assert.throws(() => math.normalizeArchParams({ abutmentWidth: -5 }), /abutmentWidth/);
+  assert.throws(() => math.normalizeArchParams({ abutmentHeight: 0 }), /abutmentHeight/);
+});

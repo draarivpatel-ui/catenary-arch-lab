@@ -27,8 +27,6 @@ header {
 h1, h2 { margin: 0; line-height: 1.15; }
 h1 { font-size: clamp(1.65rem, 4vw, 3rem); max-width: 1050px; }
 h2 { font-size: 1rem; margin-top: 1.2rem; text-transform: uppercase; letter-spacing: 0.07em; color: var(--muted); }
-.eyebrow { color: var(--accent); font-weight: 700; text-transform: uppercase; letter-spacing: 0.12em; font-size: 0.78rem; margin: 0 0 0.4rem; }
-.lede { color: var(--muted); max-width: 900px; font-size: 1.02rem; }
 
 .layout {
   display: grid;
@@ -47,6 +45,7 @@ h2 { font-size: 1rem; margin-top: 1.2rem; text-transform: uppercase; letter-spac
 label { display: grid; gap: 0.25rem; font-size: 0.86rem; color: var(--muted); }
 input {
   width: 100%;
+  min-height: 44px;
   border: 1px solid var(--line);
   border-radius: 7px;
   padding: 0.48rem 0.55rem;
@@ -55,12 +54,19 @@ input {
   background: white;
 }
 input:focus { outline: 2px solid rgb(31 95 139 / 0.22); border-color: var(--blue); }
+button:focus-visible,
+input:focus-visible,
+summary:focus-visible {
+  outline: 3px solid rgb(31 95 139 / 0.4);
+  outline-offset: 2px;
+}
 .hint { font-size: 0.82rem; color: var(--muted); margin: 0.3rem 0 0.6rem; }
 .load-row { display: grid; grid-template-columns: 1fr 1fr; gap: 0.55rem; margin-bottom: 0.45rem; }
 .load-row.heading { color: var(--muted); font-size: 0.78rem; margin-bottom: 0.2rem; }
 .button-row { display: grid; gap: 0.55rem; }
 button {
   cursor: pointer;
+  min-height: 44px;
   border: 0;
   border-radius: 8px;
   padding: 0.72rem 0.9rem;
@@ -81,12 +87,16 @@ button:hover { filter: brightness(0.94); }
 canvas {
   display: block;
   width: 100%;
-  min-height: 420px;
+  height: auto;
+  aspect-ratio: 1100 / 680;
   margin-top: 0.7rem;
   border: 1px solid var(--line);
   border-radius: 9px;
   background: #fff;
 }
+.legend { display: flex; flex-wrap: wrap; gap: 0.3rem 1rem; margin: 0.45rem 0 0; font-size: 0.8rem; }
+.legend-blue { color: var(--blue); }
+.legend-red { color: var(--bad); }
 .metrics {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -97,7 +107,7 @@ canvas {
 .metrics dt { font-size: 0.75rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.06em; }
 .metrics dd { margin: 0.25rem 0 0; font-weight: 800; font-variant-numeric: tabular-nums; }
 details { color: var(--muted); }
-summary { cursor: pointer; color: var(--ink); font-weight: 700; }
+summary { cursor: pointer; color: var(--ink); font-weight: 700; padding: 0.8rem 0; }
 code { background: #eee7d8; padding: 0.05rem 0.25rem; border-radius: 4px; }
 
 @media (max-width: 900px) {

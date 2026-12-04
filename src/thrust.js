@@ -90,10 +90,14 @@
     // Least-squares fit of moment = H * arch ordinate, therefore
     // H = sum(archY*M)/sum(archY^2). Using the moment-only denominator here
     // would invert the dimensions and massively under-estimate thrust.
-    const horizontalThrust = denominator > 1e-15 ? numerator / denominator : Infinity;
+    const zeroLoad = reactions.totalWeight === 0;
+    const horizontalThrust = zeroLoad
+      ? 0
+      : denominator > 1e-15 ? numerator / denominator : Infinity;
+    const thrustLineDefined = !zeroLoad && Number.isFinite(horizontalThrust);
     for (const sample of samples) {
-      sample.thrustY = Number.isFinite(horizontalThrust) ? sample.moment / horizontalThrust : 0;
-      sample.eccentricY = sample.thrustY - sample.archY;
+      sample.thrustY = thrustLineDefined ? sample.moment / horizontalThrust : null;
+      sample.eccentricY = thrustLineDefined ? sample.thrustY - sample.archY : null;
     }
 
     const joints = [];
@@ -103,11 +107,13 @@
     for (let i = 0; i <= params.voussoirCount; i += 1) {
       const x = -params.halfSpan + (params.span * i) / params.voussoirCount;
       const moment = Math.max(0, bendingMomentAt(x, params.span, combined, reactions));
-      const thrustY = Number.isFinite(horizontalThrust) ? moment / horizontalThrust : 0;
+      const thrustY = thrustLineDefined ? moment / horizontalThrust : null;
       const centerY = math.archY(x, params);
       const slope = math.archSlope(x, params);
       // Convert a vertical eccentricity into perpendicular joint eccentricity.
-      const normalEccentricity = Math.abs(thrustY - centerY) / Math.hypot(1, slope);
+      const normalEccentricity = thrustLineDefined
+        ? Math.abs(thrustY - centerY) / Math.hypot(1, slope)
+        : 0;
       const normalized = normalEccentricity / (params.thickness / 2);
       const edgeMargin = 1 - normalized;
       const middleThirdMargin = 1 - 3 * normalized;
@@ -118,7 +124,7 @@
         x,
         centerY,
         thrustY,
-        eccentricY: thrustY - centerY,
+        eccentricY: thrustLineDefined ? thrustY - centerY : null,
         normalEccentricity,
         normalizedEccentricity: normalized,
         edgeMargin,
@@ -136,6 +142,8 @@
       maxNormalizedEccentricity,
       minEdgeMargin,
       minMiddleThirdMargin,
+      zeroLoad,
+      thrustLineDefined,
       stableWithinThickness: minEdgeMargin >= 0,
       stableWithinMiddleThird: minMiddleThirdMargin >= 0,
       model: 'vertical-load funicular approximation: thrust ordinate y=M/H; H fitted by least squares'

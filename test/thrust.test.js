@@ -71,3 +71,22 @@ test('out-of-span and negative loads are rejected', () => {
   assert.throws(() => thrust.cleanLoads([{ x: 100, weight: 1 }], 120), /within the span/);
   assert.throws(() => thrust.cleanLoads([{ x: 0, weight: -1 }], 120), /non-negative/);
 });
+
+test('zero total load is explicit instead of producing NaN margins', () => {
+  const params = math.normalizeArchParams({ span: 120, rise: 45, selfWeight: 0 });
+  const analysis = thrust.analyzeThrust(params, [], { includeSelfWeight: true, sampleCount: 81 });
+  assert.equal(analysis.zeroLoad, true);
+  assert.equal(analysis.thrustLineDefined, false);
+  assert.equal(analysis.reactions.horizontalThrust, 0);
+  assert.equal(analysis.stableWithinThickness, true);
+  assert.equal(analysis.stableWithinMiddleThird, true);
+  for (const sample of analysis.samples) {
+    assert.equal(sample.thrustY, null);
+    assert.equal(sample.eccentricY, null);
+  }
+  for (const joint of analysis.joints) {
+    assert.equal(Number.isFinite(joint.edgeMargin), true);
+    assert.equal(Number.isFinite(joint.middleThirdMargin), true);
+    assert.equal(joint.normalEccentricity, 0);
+  }
+});

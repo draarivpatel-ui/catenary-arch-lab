@@ -109,6 +109,18 @@
     if (params.keyWidth >= params.thickness * 0.9) {
       throw new RangeError('keyWidth must be less than 90% of thickness');
     }
+    if (params.selfWeight !== undefined && (!Number.isFinite(params.selfWeight) || params.selfWeight < 0)) {
+      throw new RangeError('selfWeight must be a non-negative finite number');
+    }
+    if (params.abutmentWidth !== undefined && (!Number.isFinite(params.abutmentWidth) || params.abutmentWidth <= 0)) {
+      throw new RangeError('abutmentWidth must be a positive finite number');
+    }
+    if (params.abutmentHeight !== undefined && (!Number.isFinite(params.abutmentHeight) || params.abutmentHeight <= 0)) {
+      throw new RangeError('abutmentHeight must be a positive finite number');
+    }
+    if (params.samplesPerBlock !== undefined && (!Number.isInteger(params.samplesPerBlock) || params.samplesPerBlock < 6)) {
+      throw new RangeError('samplesPerBlock must be an integer of at least 6');
+    }
     if (params.rise >= params.span) {
       throw new RangeError('rise must be smaller than span for this arch solver');
     }

@@ -113,12 +113,24 @@
   }
 
   function draw(canvas, generated, analysis) {
+    const rect = typeof canvas.getBoundingClientRect === 'function' ? canvas.getBoundingClientRect() : { width: canvas.width, height: canvas.height };
+    const cssWidth = Math.max(280, rect.width || canvas.width);
+    const cssHeight = Math.max(120, rect.height || cssWidth * 680 / 1100);
+    const dpr = Math.min(2, root.devicePixelRatio || 1);
+    const pixelWidth = Math.round(cssWidth * dpr);
+    const pixelHeight = Math.round(cssHeight * dpr);
+    if (canvas.width !== pixelWidth || canvas.height !== pixelHeight) {
+      canvas.width = pixelWidth;
+      canvas.height = pixelHeight;
+    }
     const ctx = canvas.getContext('2d');
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    const logicalCanvas = { width: cssWidth, height: cssHeight };
     const bounds = boundsFor(generated);
-    const transform = makeTransform(canvas, bounds);
-    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    const transform = makeTransform(logicalCanvas, bounds);
+    ctx.clearRect(0, 0, cssWidth, cssHeight);
     ctx.fillStyle = '#ffffff';
-    ctx.fillRect(0, 0, canvas.width, canvas.height);
+    ctx.fillRect(0, 0, cssWidth, cssHeight);
 
     drawAxis(ctx, transform, bounds);
     drawAbutments(ctx, generated, transform);
@@ -145,28 +157,23 @@
     });
     ctx.stroke();
 
-    ctx.strokeStyle = '#a61e24';
-    ctx.lineWidth = 2.6;
-    ctx.setLineDash([]);
-    ctx.beginPath();
-    analysis.samples.forEach((sample, i) => {
-      const x = transform.x(sample.x);
-      const y = transform.y(sample.thrustY);
-      if (i === 0) ctx.moveTo(x, y);
-      else ctx.lineTo(x, y);
-    });
-    ctx.stroke();
+    const thrustSamples = analysis.samples.filter((sample) => Number.isFinite(sample.thrustY));
+    if (thrustSamples.length > 1) {
+      ctx.strokeStyle = '#a61e24';
+      ctx.lineWidth = 2.6;
+      ctx.setLineDash([]);
+      ctx.beginPath();
+      thrustSamples.forEach((sample, i) => {
+        const x = transform.x(sample.x);
+        const y = transform.y(sample.thrustY);
+        if (i === 0) ctx.moveTo(x, y);
+        else ctx.lineTo(x, y);
+      });
+      ctx.stroke();
+    }
     ctx.restore();
 
     drawLoads(ctx, generated, analysis, transform);
-
-    ctx.save();
-    ctx.fillStyle = '#17202a';
-    ctx.font = '14px system-ui, sans-serif';
-    ctx.fillText('blue dashed: exact catenary centerline', 18, 24);
-    ctx.fillStyle = '#a61e24';
-    ctx.fillText('red solid: thrust line y=M/H', 18, 44);
-    ctx.restore();
   }
 
   root.CatenaryRenderer = { draw, boundsFor, makeTransform };

@@ -45,6 +45,9 @@
     if (!check.valid) {
       status.textContent = 'Mesh/check failure';
       status.classList.add('bad');
+    } else if (analysis.zeroLoad) {
+      status.textContent = 'No gravity load applied';
+      status.classList.add('warn');
     } else if (analysis.minMiddleThirdMargin >= 0) {
       status.textContent = 'Middle-third stable';
       status.classList.add('good');
@@ -55,6 +58,10 @@
       status.textContent = 'Thrust line outside arch ring';
       status.classList.add('bad');
     }
+  }
+
+  function formatMargin(value, zeroLoad) {
+    return zeroLoad ? 'no load' : (value * 100).toFixed(1) + '%';
   }
 
   function compute() {
@@ -69,11 +76,14 @@
       current = { params, loads, generated, analysis, check };
 
       root.CatenaryRenderer.draw($('arch-canvas'), generated, analysis);
+      $('legend-thrust').textContent = analysis.thrustLineDefined
+        ? 'Red solid: thrust line y=M/H'
+        : 'Red thrust line: indeterminate with no gravity load';
       updateStatus(analysis, check);
       setMetric('metric-a', params.a.toFixed(5));
       setMetric('metric-h', Number.isFinite(analysis.reactions.horizontalThrust) ? analysis.reactions.horizontalThrust.toFixed(4) : 'undefined');
-      setMetric('metric-edge', (analysis.minEdgeMargin * 100).toFixed(1) + '%');
-      setMetric('metric-third', (analysis.minMiddleThirdMargin * 100).toFixed(1) + '%');
+      setMetric('metric-edge', formatMargin(analysis.minEdgeMargin, analysis.zeroLoad));
+      setMetric('metric-third', formatMargin(analysis.minMiddleThirdMargin, analysis.zeroLoad));
       setMetric('metric-clearance', check.clearance.measuredMinimum.toFixed(4) + ' / max ' + check.clearance.maxAllowed.toFixed(3));
       setMetric('metric-mesh', check.valid ? 'PASS (' + check.totalTriangles + ' triangles)' : 'FAIL');
     } catch (err) {
@@ -113,6 +123,7 @@
     document.querySelectorAll('.load-row input').forEach((input) => input.addEventListener('input', compute));
     $('export-stl').addEventListener('click', exportStl);
     $('export-svg').addEventListener('click', exportSvg);
+    window.addEventListener('resize', compute);
     compute();
   }
 

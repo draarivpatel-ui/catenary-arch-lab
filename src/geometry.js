@@ -70,9 +70,10 @@
     if (signedArea(poly) < 0) poly.reverse();
     const indices = poly.map((_, i) => i);
     const triangles = [];
+    const guardLimit = Math.max(100, indices.length * 2);
     let guard = 0;
 
-    while (indices.length > 3 && guard < 10000) {
+    while (indices.length > 3 && guard < guardLimit) {
       guard += 1;
       let clipped = false;
       for (let i = 0; i < indices.length; i += 1) {
@@ -103,7 +104,10 @@
         throw new Error('unable to triangulate polygon; check for self-intersection or duplicate vertices');
       }
     }
-    if (indices.length === 3) triangles.push([indices[0], indices[1], indices[2]]);
+    if (indices.length !== 3) {
+      throw new Error('unable to triangulate polygon within the iteration guard');
+    }
+    triangles.push([indices[0], indices[1], indices[2]]);
     return triangles;
   }
 
