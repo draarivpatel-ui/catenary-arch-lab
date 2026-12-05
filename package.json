@@ -8,7 +8,7 @@
     "test": "node --test",
     "generate": "node src/generate-stl.js"
   },
-  "license": "UNLICENSED",
+  "license": "MIT",
   "dependencies": {},
   "devDependencies": {}
 }
